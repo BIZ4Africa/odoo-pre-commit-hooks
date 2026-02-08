@@ -41,6 +41,16 @@ Add to your ".pre-commit-config.yaml" configuration file the following input
           args: ["--fix"]
 ```
 
+To run a single XML check as its own hook, use the dedicated hook ids:
+
+```yaml
+    - repo: https://github.com/BIZ4Africa/odoo-pre-commit-hooks
+        rev: v/v/v/blob/vrev: v0.2.20/...main.svg
+        hooks:
+        - id: xml-view-xmlid-order
+        - id: xml-deprecated-attrs-states
+```
+
 # Usage directly the entry points
 
 If you install directly the package use the entry point:
@@ -143,6 +153,9 @@ Deprecated <data> node inside <odoo> xml node
 Odoo 18 introduced a new XML tag `<chatter/>` which replaces the old way to declare
 chatters on form views. For more information, see:
 https://github.com/odoo/odoo/pull/156463
+
+* Check xml-deprecated-attrs-states
+Since Odoo 17.0, the XML attributes `attrs` and `states` are deprecated.
 
 * Check xml-deprecated-openerp-node
 deprecated <openerp> xml node
@@ -450,6 +463,11 @@ options:
  * xml-deprecated-oe-chatter
 
     - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/odoo18_module/views/deprecated_chatter.xml#L6 Please replace old style chatters with the new tag <chatter/>.
+
+ * xml-deprecated-attrs-states
+
+    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/odoo18_module/views/deprecated_attrs_states.xml#L10 Deprecated XML attribute(s) `attrs` (removed since Odoo 17.0). Use inline modifiers like `invisible`, `readonly`, or `required` instead.
+    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/odoo18_module/views/deprecated_attrs_states.xml#L11 Deprecated XML attribute(s) `states` (removed since Odoo 17.0). Use inline modifiers like `invisible`, `readonly`, or `required` instead.
 
  * xml-deprecated-openerp-node
 

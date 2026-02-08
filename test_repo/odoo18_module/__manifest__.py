@@ -8,6 +8,7 @@
     ],
     'data': [
         'views/deprecated_chatter.xml',
+        'views/deprecated_attrs_states.xml',
         'views/deprecated_qweb_directives15.xml',
     ],
 }
