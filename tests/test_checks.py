@@ -33,6 +33,7 @@ EXPECTED_ERRORS = {
     "weblate-component-too-long": 1,
     "xml-create-user-wo-reset-password": 1,
     "xml-dangerous-qweb-replace-low-priority": 9,
+    "xml-deprecated-attrs-states": 2,
     "xml-deprecated-data-node": 8,
     "xml-deprecated-openerp-node": 4,
     "xml-deprecated-qweb-directive-15": 3,

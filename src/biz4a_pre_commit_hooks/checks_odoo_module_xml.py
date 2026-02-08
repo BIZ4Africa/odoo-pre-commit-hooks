@@ -79,6 +79,7 @@ class ChecksOdooModuleXML(BaseChecker):
     xpath_openerp = etree.XPath("/openerp")
     xpath_xpath = etree.XPath("//xpath")
     xpath_oe_chatter = etree.XPath("//div[hasclass('oe_chatter')]")
+    xpath_deprecated_attrs_states = etree.XPath("//*[@attrs or @states]")
 
     tree_deprecate_attrs = {"string", "colors", "fonts"}
     xpath_tree_deprecated = etree.XPath(f'.//tree[{"|".join(f"@{a}" for a in tree_deprecate_attrs)}]')
@@ -1086,6 +1087,30 @@ class ChecksOdooModuleXML(BaseChecker):
                 self.register_error(
                     code="xml-deprecated-oe-chatter",
                     message=("Please replace old style chatters with the new tag <chatter/>."),
+                    filepath=manifest_data["filename_short"],
+                    line=xpath_node.sourceline,
+                )
+
+    @utils.only_required_for_checks("xml-deprecated-attrs-states")
+    def check_xml_deprecated_attrs_states(self):
+        """* Check xml-deprecated-attrs-states
+
+        Since Odoo 17.0, the XML attributes `attrs` and `states` are deprecated.
+        """
+        if not self.module_version or (self.module_version and self.module_version < Version("17")):
+            return
+
+        for manifest_data in self.manifest_datas:
+            if not self.is_message_enabled("xml-deprecated-attrs-states", manifest_data["disabled_checks"]):
+                continue
+            for xpath_node in self.xpath_deprecated_attrs_states(manifest_data["node"]):
+                deprecated_attrs = [attr for attr in ("attrs", "states") if attr in xpath_node.attrib]
+                if not deprecated_attrs:
+                    continue
+                self.register_error(
+                    code="xml-deprecated-attrs-states",
+                    message=f"Deprecated XML attribute(s) `{', '.join(deprecated_attrs)}` (removed since Odoo 17.0).",
+                    info="Use inline modifiers like `invisible`, `readonly`, or `required` instead.",
                     filepath=manifest_data["filename_short"],
                     line=xpath_node.sourceline,
                 )

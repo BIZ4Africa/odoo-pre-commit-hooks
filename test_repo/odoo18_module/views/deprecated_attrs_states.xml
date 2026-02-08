@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_partner_attrs_states" model="ir.ui.view">
+        <field name="name">res.partner.form.attrs.states</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Partner">
+                <sheet>
+                    <group>
+                        <field name="name" attrs="{'invisible': [('active', '=', False)]}" />
+                        <button name="action_test" type="object" states="draft" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
