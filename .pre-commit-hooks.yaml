@@ -11,6 +11,28 @@
   files: \.(csv|xml)$|/\_\_(manifest|openerp)\_\_.py$
   # require_serial to evaluate the whole module in-one-shot to have full context about other xmlids and so on
   require_serial: true
+- id: xml-view-xmlid-order
+  name: Ensure view xmlids are declared before use
+  description: Checks that view inheritance xmlids are defined before they are referenced
+  entry: biz4a-checks-odoo-module
+  args: ["--enable=xml-view-xmlid-order"]
+  language: python
+  types_or: ["csv", "python", "xml"]
+  # TODO: Check if should consider uppercase extension
+  files: \.(csv|xml)$|/\_\_(manifest|openerp)\_\_.py$
+  # require_serial to evaluate the whole module in-one-shot to have full context about other xmlids and so on
+  require_serial: true
+- id: xml-deprecated-attrs-states
+  name: Detect deprecated attrs/states in Odoo 17+
+  description: Checks for deprecated attrs/states attributes in XML views
+  entry: biz4a-checks-odoo-module
+  args: ["--enable=xml-deprecated-attrs-states"]
+  language: python
+  types_or: ["csv", "python", "xml"]
+  # TODO: Check if should consider uppercase extension
+  files: \.(csv|xml)$|/\_\_(manifest|openerp)\_\_.py$
+  # require_serial to evaluate the whole module in-one-shot to have full context about other xmlids and so on
+  require_serial: true
 - id: biz4a-checks-odoo-module-fixit
   name: Checks for py files of Odoo modules with fixit
   description: Multiple checks for Odoo modules with autofixes

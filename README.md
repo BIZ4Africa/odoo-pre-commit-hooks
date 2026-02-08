@@ -41,6 +41,16 @@ Add to your ".pre-commit-config.yaml" configuration file the following input
           args: ["--fix"]
 ```
 
+To run a single XML check as its own hook, use the dedicated hook ids:
+
+```yaml
+    - repo: https://github.com/BIZ4Africa/odoo-pre-commit-hooks
+        rev: v/v/v/blob/vrev: v0.2.20/...main.svg
+        hooks:
+        - id: xml-view-xmlid-order
+        - id: xml-deprecated-attrs-states
+```
+
 # Usage directly the entry points
 
 If you install directly the package use the entry point:
