@@ -64,7 +64,7 @@ If you install directly the package use the entry point:
 If you need to skip one check in one particular XML file you can use the follow comment
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- biz4a-hooks:disable=xml-check-to-skip -->
 <odoo>
 ...
@@ -72,7 +72,7 @@ If you need to skip one check in one particular XML file you can use the follow 
 ```
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- biz4a-hooks:disable=xml-check-to-skip,
                        xml-check-to-skip2 -->
 <odoo>
@@ -533,9 +533,9 @@ options:
 
  * xml-header-wrong
 
-    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/broken_module/demo/duplicated_id_demo.xml#L1 XML header expected '<?xml version="1.0" encoding="UTF-8"?>' but received '<?xml version="1.0" encoding="utf-8"?>'
+    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/broken_module/demo/duplicated_id_demo.xml#L1 XML header expected '<?xml version="1.0" encoding="UTF-8"?>' but received '<?xml version="1.0" encoding="UTF-8"?>'
     - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/broken_module/deprecated_disable.xml#L1 XML header expected '<?xml version="1.0" encoding="UTF-8"?>' but received '<?xml version="1.0" encoding="utf-8" ?>'
-    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/broken_module/model_view.xml#L1 XML header expected '<?xml version="1.0" encoding="UTF-8"?>' but received '<?xml version="1.0" encoding="utf-8"?>'
+    - https://github.com/BIZ4Africa/odoo-pre-commit-hooks/blob/v/v/v/blob/vrev: v0.2.20/...main.svg/test_repo/broken_module/model_view.xml#L1 XML header expected '<?xml version="1.0" encoding="UTF-8"?>' but received '<?xml version="1.0" encoding="UTF-8"?>'
 
  * xml-id-position-first
 
